@@ -3,3 +3,4 @@ target
 builddir
 install
 RELEASE_NOTES.md
+.DS_Store
