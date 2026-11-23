@@ -42,6 +42,7 @@ pub fn detect_rust() -> Result<String> {
 
 pub fn detect_rider(kind: RiderKind) -> Result<String> {
     let candidates: &[&str] = match kind {
+        RiderKind::Atom => return detect_adam(),
         RiderKind::D => &["ldc2", "dmd", "gdc"],
         RiderKind::Go => &["go"],
         RiderKind::Java => &["javac"],
@@ -64,6 +65,24 @@ pub fn detect_rider(kind: RiderKind) -> Result<String> {
             ));
         }
     };
+
+    fn detect_adam() -> Result<String> {
+        let compiler = std::env::var("ADAM").unwrap_or_else(|_| "adam".to_string());
+        let output = Command::new(&compiler)
+            .arg("--version")
+            .output()
+            .map_err(|error| {
+                Error::Config(format!(
+                    "Adam compiler '{compiler}' could not be started: {error}"
+                ))
+            })?;
+        if !output.status.success() {
+            return Err(Error::Config(format!(
+                "Adam compiler '{compiler}' failed its --version check"
+            )));
+        }
+        Ok(compiler)
+    }
     let version_argument = if kind == RiderKind::Go {
         "version"
     } else {

@@ -1,4 +1,12 @@
 ruleset "handlers" {
+    handler: Atom {
+        language: "Atom"
+        dependency: "Adam compiler"
+        mode: runtime
+        extensions: ["atom", "atm"]
+        tools: ["adam"]
+        arguments: ["run"]
+    },
     handler: FSharp {
         language: "F#"
         dependency: ".NET SDK/runtime with F# Interactive (dotnet fsi)"

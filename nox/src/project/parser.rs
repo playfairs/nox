@@ -22,9 +22,10 @@ enum Value {
 }
 
 pub fn parse_file(path: &Path) -> Result<Project> {
-    Ok(parse_file_projects(path)?.into_iter().next().ok_or_else(|| {
-        Error::Config("nox.build must define at least one project".to_string())
-    })?)
+    Ok(parse_file_projects(path)?
+        .into_iter()
+        .next()
+        .ok_or_else(|| Error::Config("nox.build must define at least one project".to_string()))?)
 }
 
 pub fn parse_file_projects(path: &Path) -> Result<Vec<Project>> {
@@ -33,9 +34,10 @@ pub fn parse_file_projects(path: &Path) -> Result<Vec<Project>> {
 }
 
 pub fn parse(text: &str, root: &Path) -> Result<Project> {
-    Ok(parse_projects(text, root)?.into_iter().next().ok_or_else(|| {
-        Error::Config("nox.build must define at least one project".to_string())
-    })?)
+    Ok(parse_projects(text, root)?
+        .into_iter()
+        .next()
+        .ok_or_else(|| Error::Config("nox.build must define at least one project".to_string()))?)
 }
 
 pub fn parse_projects(text: &str, root: &Path) -> Result<Vec<Project>> {
@@ -276,9 +278,7 @@ impl<'a> Parser<'a> {
                         "static" => TargetKind::StaticLibrary,
                         "shared" => TargetKind::SharedLibrary,
                         _ => {
-                            return Err(Error::Config(format!(
-                                "unsupported library kind '{kind}'"
-                            )))
+                            return Err(Error::Config(format!("unsupported library kind '{kind}'")));
                         }
                     };
                     targets.push(self.target(target_kind)?)
@@ -716,4 +716,34 @@ fn expand_glob(root: &Path, pattern: &str) -> Result<Vec<String>> {
     }
     results.sort();
     Ok(results)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::parse;
+    use crate::core::model::{TargetKind, TargetLanguage};
+    use std::path::Path;
+
+    #[test]
+    fn parses_atom_executable_target() {
+        let project = parse(
+            r#"
+                project "atom-app" {
+                    executable.atom "app" {
+                        sources = ["main.atom"]
+                    }
+                }
+            "#,
+            Path::new("."),
+        )
+        .unwrap();
+        let target = project.target("app").unwrap();
+        assert_eq!(target.sources.len(), 1);
+        assert!(matches!(
+            &target.kind,
+            TargetKind::Executable {
+                language: Some(TargetLanguage::Atom)
+            }
+        ));
+    }
 }

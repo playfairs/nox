@@ -2,9 +2,9 @@ use serde::Deserialize;
 use std::collections::HashSet;
 use std::fmt::{Display, Formatter};
 
+pub mod database;
 pub mod fetch;
 pub mod handlers;
-pub mod database;
 
 pub const REGISTRY_URL: &str = "https://pkgs.noxbuild.cc/packages.json";
 
@@ -135,9 +135,8 @@ impl PackageRegistry {
         let mut seen = HashSet::new();
         let mut packages = Vec::new();
         for entry in entries {
-            let package: Package = serde_json::from_value(entry.clone()).map_err(|error| {
-                PackageRegistryError::MalformedPackage(error.to_string())
-            })?;
+            let package: Package = serde_json::from_value(entry.clone())
+                .map_err(|error| PackageRegistryError::MalformedPackage(error.to_string()))?;
             package.validate()?;
             if !seen.insert(package.name.clone()) {
                 return Err(PackageRegistryError::DuplicatePackage(format!(
@@ -170,11 +169,15 @@ impl PackageRegistry {
         self.packages
             .iter()
             .filter(|package| {
-                package.name.to_ascii_lowercase().contains(&query.to_ascii_lowercase())
-                    || package
-                        .description
-                        .as_deref()
-                        .is_some_and(|description| description.to_ascii_lowercase().contains(&query.to_ascii_lowercase()))
+                package
+                    .name
+                    .to_ascii_lowercase()
+                    .contains(&query.to_ascii_lowercase())
+                    || package.description.as_deref().is_some_and(|description| {
+                        description
+                            .to_ascii_lowercase()
+                            .contains(&query.to_ascii_lowercase())
+                    })
             })
             .collect()
     }

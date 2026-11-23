@@ -9,6 +9,7 @@ pub enum Setting {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TargetLanguage {
+    Atom,
     Rust,
     Haskell,
     C,
@@ -27,6 +28,7 @@ pub enum TargetLanguage {
 impl TargetLanguage {
     pub fn parse(value: &str) -> Option<Self> {
         match value.to_ascii_lowercase().as_str() {
+            "atom" => Some(Self::Atom),
             "rust" => Some(Self::Rust),
             "haskell" => Some(Self::Haskell),
             "c" => Some(Self::C),
@@ -92,5 +94,16 @@ pub struct Project {
 impl Project {
     pub fn target(&self, name: &str) -> Option<&Target> {
         self.targets.iter().find(|target| target.name == name)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::TargetLanguage;
+
+    #[test]
+    fn parses_atom_target_language() {
+        assert_eq!(TargetLanguage::parse("atom"), Some(TargetLanguage::Atom));
+        assert_eq!(TargetLanguage::parse("ATOM"), Some(TargetLanguage::Atom));
     }
 }

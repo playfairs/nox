@@ -181,6 +181,7 @@ struct ToolChoice {
 
 fn choices(kind: RiderKind) -> &'static [ToolChoice] {
     match kind {
+        RiderKind::Atom => &[],
         RiderKind::C | RiderKind::Cpp => &[
             ToolChoice {
                 tool: "gcc",
@@ -311,6 +312,12 @@ pub fn run(arguments: &[String]) -> Result<()> {
             arguments[1]
         ))
     })?;
+    if rider.kind == RiderKind::Atom {
+        return Err(Error::Config(
+            "install Adam separately, then put it on PATH or set ADAM to its executable path"
+                .to_string(),
+        ));
+    }
     if nix_is_available() {
         return recommend_nix(rider);
     }

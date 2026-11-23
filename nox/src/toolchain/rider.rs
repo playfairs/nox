@@ -2,6 +2,7 @@ use std::path::Path;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum RiderKind {
+    Atom,
     C,
     Cpp,
     Rust,
@@ -33,6 +34,12 @@ pub struct Rider {
 
 pub fn available() -> &'static [Rider] {
     &[
+        Rider {
+            name: "Atom Rider",
+            kind: RiderKind::Atom,
+            description: "Builds Atom executables through the Adam compiler.",
+            extensions: &["atom", "atm"],
+        },
         Rider {
             name: "C Rider",
             kind: RiderKind::C,
@@ -171,6 +178,18 @@ mod tests {
         assert_eq!(
             for_source(Path::new("Main.lhs")).unwrap().kind,
             RiderKind::Haskell
+        );
+    }
+
+    #[test]
+    fn resolves_atom_sources() {
+        assert_eq!(
+            for_source(Path::new("main.atom")).unwrap().kind,
+            RiderKind::Atom
+        );
+        assert_eq!(
+            for_source(Path::new("main.atm")).unwrap().kind,
+            RiderKind::Atom
         );
     }
 

@@ -224,9 +224,11 @@ mod tests {
     #[test]
     fn missing_database_loads_as_empty() {
         let path = Path::new("/tmp/nox-package-db-that-does-not-exist.json");
-        assert!(InstalledPackageDatabase::load_from(path)
-            .unwrap()
-            .packages
-            .is_empty());
+        assert!(
+            InstalledPackageDatabase::load_from(path)
+                .unwrap()
+                .packages
+                .is_empty()
+        );
     }
 }

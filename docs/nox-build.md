@@ -255,6 +255,23 @@ executable.rust "tool" {
 }
 ```
 
+### Atom executable
+
+Adam must be installed and available on `PATH`, or selected with the `ADAM`
+environment variable. Adam currently accepts one source file per target, so
+the target must list exactly one Atom source. Multi-file module targets are
+not supported yet.
+
+```text
+executable.atom "app" {
+    sources = ["src/main.atom"]
+    install = true
+}
+```
+
+For a source file run outside a Nox project, `nox run src/main.atom` invokes
+`adam run` directly. Both `.atom` and `.atm` are supported.
+
 ### Rust and Q# libraries
 
 ```text

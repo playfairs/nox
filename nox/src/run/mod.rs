@@ -101,7 +101,10 @@ impl<'a> ProjectRunner<'a> {
     }
 }
 
-fn select_project<'a>(projects: &'a [Project], requested: Option<&str>) -> Result<Option<&'a Project>> {
+fn select_project<'a>(
+    projects: &'a [Project],
+    requested: Option<&str>,
+) -> Result<Option<&'a Project>> {
     if let Some(name) = requested {
         if let Some(project) = projects.iter().find(|project| project.name == name) {
             return Ok(Some(project));
@@ -183,6 +186,7 @@ mod tests {
     use super::select_target;
     use crate::core::model::{Project, Target, TargetKind};
     use std::collections::HashMap;
+    use std::path::Path;
 
     fn executable(name: &str) -> Target {
         Target {
@@ -247,6 +251,16 @@ mod tests {
         assert!(error.contains("there are 2 executables in this project"));
         assert!(error.contains("nox targets"));
         assert!(error.contains("nox run <name>"));
+    }
+
+    #[test]
+    fn resolves_atom_file_handlers_for_both_extensions() {
+        let atom = super::HandlerRegistry::resolve(Path::new("main.atom")).unwrap();
+        let atm = super::HandlerRegistry::resolve(Path::new("main.atm")).unwrap();
+        assert_eq!(atom.language, "Atom");
+        assert_eq!(atm.language, "Atom");
+        assert_eq!(atom.mode, super::HandlerMode::Runtime);
+        assert_eq!(atom.arguments, vec!["run".to_string()]);
     }
 }
 
@@ -344,7 +358,7 @@ impl HandlerFile {
             other => {
                 return Err(Error::Config(format!(
                     "invalid run handler registry: expected ruleset root, got {other:?}"
-                )))
+                )));
             }
         };
         let handlers = ruleset
@@ -446,7 +460,11 @@ impl HandlerRegistry {
 
 impl HandlerDefinition {
     fn run(&self, source: &Path, arguments: &[String]) -> Result<i32> {
-        let tool = required_runtime(source, &self.tools, &self.dependency)?;
+        let tool = if self.language == "Atom" {
+            detection::detect_rider(rider::RiderKind::Atom)?
+        } else {
+            required_runtime(source, &self.tools, &self.dependency)?
+        };
         match self.mode {
             HandlerMode::Runtime => {
                 let mut command = Command::new(tool);

@@ -363,6 +363,29 @@ fn build_external_target(
     let output = external_artifact_path(output_dir, target, kind);
     fs::create_dir_all(output_dir)?;
     match kind {
+        crate::toolchain::rider::RiderKind::Atom => {
+            if !matches!(target.kind, TargetKind::Executable { .. }) {
+                return Err(Error::Config(
+                    "the Adam Rider does not yet support Atom library targets".to_string(),
+                ));
+            }
+            if !target.flags.is_empty()
+                || !target.linker_flags.is_empty()
+                || !state.compile_flags.is_empty()
+                || !target.dependencies.is_empty()
+                || !target.include_dirs.is_empty()
+                || !target.defines.is_empty()
+            {
+                return Err(Error::Config(
+                    "the Adam Rider does not yet support extra flags, include paths, definitions, or target dependencies"
+                        .to_string(),
+                ));
+            }
+            let source = atom_entry_source(target)?;
+            let mut command = Command::new(tool);
+            command.arg("build").arg(source).arg("-o").arg(&output);
+            run(command)?;
+        }
         crate::toolchain::rider::RiderKind::Go => {
             let mut command = Command::new(tool);
             command
@@ -697,6 +720,7 @@ fn rider_for_target(target: &Target) -> Option<crate::toolchain::rider::RiderKin
         _ => return None,
     };
     match language {
+        TargetLanguage::Atom => Some(crate::toolchain::rider::RiderKind::Atom),
         TargetLanguage::Rust => Some(crate::toolchain::rider::RiderKind::Rust),
         TargetLanguage::Haskell => Some(crate::toolchain::rider::RiderKind::Haskell),
         TargetLanguage::C => Some(crate::toolchain::rider::RiderKind::C),
@@ -711,6 +735,15 @@ fn rider_for_target(target: &Target) -> Option<crate::toolchain::rider::RiderKin
         TargetLanguage::Gradle => None,
         TargetLanguage::FSharp => None,
     }
+}
+
+fn atom_entry_source(target: &Target) -> Result<&Path> {
+    if target.sources.len() != 1 {
+        return Err(Error::Config(
+            "Adam currently requires exactly one source file per Atom target".to_string(),
+        ));
+    }
+    Ok(target.sources[0].as_path())
 }
 
 fn object_needs_build(object: &Path, source: &Path, depfile: &Path) -> bool {
