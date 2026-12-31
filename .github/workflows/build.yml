@@ -49,6 +49,29 @@ jobs:
           path: dist/nox-x86_64-linux
           if-no-files-found: error
 
+  windows-build:
+    name: Windows x86_64
+    needs: tests
+    runs-on: windows-2022
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Use nightly Rust
+        run: |
+          rustup toolchain install nightly --profile minimal
+          rustup default nightly
+      - name: Build release package
+        run: |
+          cargo build --release --timings
+          New-Item -ItemType Directory -Force dist
+          Copy-Item target/release/nox.exe dist/nox-x86_64-windows.exe
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: nox-${{ github.sha }}-x86_64-windows
+          path: dist/nox-x86_64-windows.exe
+          if-no-files-found: error
+
   macos-build:
     name: macOS aarch64
     needs: tests
