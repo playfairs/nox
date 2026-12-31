@@ -5,9 +5,16 @@ on:
     tags: ['v*']
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     uses: ./.github/workflows/build.yml
+    secrets: inherit
+
+  macos-build:
+    uses: ./.github/workflows/macos-build.yml
     secrets: inherit
 
   release:
@@ -15,19 +22,48 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-
     steps:
-      - uses: actions/download-artifact@v7
+      - name: Download Linux executable
+        uses: actions/download-artifact@v7
         with:
-          pattern: nox-${{ github.sha }}-*
-          merge-multiple: true
+          name: nox-${{ github.sha }}-x86_64-linux
           path: release
 
-      - uses: softprops/action-gh-release@v3
+      - name: Download Windows executable
+        uses: actions/download-artifact@v7
+        with:
+          name: nox-${{ github.sha }}-x86_64-windows
+          path: release
+
+      - name: Create release
+        uses: softprops/action-gh-release@v3
         with:
           name: Nox ${{ github.ref_name }}
           prerelease: ${{ contains(github.ref_name, '-') }}
           draft: true
           fail_on_unmatched_files: true
           files: |
-            release/**/nox-*
+            release/nox-*
+
+  attach-macos:
+    name: Attach macOS executable
+    needs: [release, macos-build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download macOS executable
+        uses: actions/download-artifact@v7
+        with:
+          name: nox-${{ github.sha }}-aarch64-macos
+          path: release
+
+      - name: Add macOS to the release
+        uses: softprops/action-gh-release@v3
+        with:
+          name: Nox ${{ github.ref_name }}
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          draft: true
+          fail_on_unmatched_files: true
+          files: |
+            release/nox-aarch64-macos

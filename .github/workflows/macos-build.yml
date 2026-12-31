@@ -1,0 +1,34 @@
+name: macOS Build
+
+on:
+  push:
+    branches: ['**']
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos-build:
+    name: macOS aarch64
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Use nightly Rust
+        run: |
+          rustup toolchain install nightly --profile minimal
+          rustup default nightly
+      - name: Build release package
+        run: |
+          cargo build --release --timings
+
+          mkdir -p dist
+          cp target/release/nox dist/nox-aarch64-macos
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: nox-${{ github.sha }}-aarch64-macos
+          path: dist/nox-aarch64-macos
+          if-no-files-found: error

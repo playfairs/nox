@@ -2,6 +2,7 @@ name: Build
 
 on:
   push:
+    branches: ['**']
   workflow_call:
 
 permissions:
@@ -49,12 +50,12 @@ jobs:
           path: dist/nox-x86_64-linux
           if-no-files-found: error
 
-  macos-build:
-    name: macOS aarch64
+  windows-build:
+    name: Windows x86_64
     needs: tests
-    runs-on: macos-latest
+    runs-on: windows-2022
     steps:
-      - name: Checkoute
+      - name: Checkout
         uses: actions/checkout@v4
       - name: Use nightly Rust
         run: |
@@ -62,13 +63,12 @@ jobs:
           rustup default nightly
       - name: Build release package
         run: |
-          cargo b -r --timings
-
-          mkdir -p dist
-          cp target/release/nox dist/nox-aarch64-macos
+          cargo build --release --timings
+          New-Item -ItemType Directory -Force dist
+          Copy-Item target/release/nox.exe dist/nox-x86_64-windows.exe
       - name: Upload executable
         uses: actions/upload-artifact@v4
         with:
-          name: nox-${{ github.sha }}-aarch64-macos
-          path: dist/nox-aarch64-macos
+          name: nox-${{ github.sha }}-x86_64-windows
+          path: dist/nox-x86_64-windows.exe
           if-no-files-found: error
