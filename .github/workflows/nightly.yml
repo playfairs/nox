@@ -1,0 +1,53 @@
+name: Nightly Release
+
+on:
+  push:
+    branches: [nightly]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+    secrets: inherit
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout version
+        uses: actions/checkout@v4
+
+      - name: Set nightly release names
+        id: version
+        shell: bash
+        run: |
+          version=$(tr -d '[:space:]' < VERSION)
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "VERSION must contain a version in X.X.X format"
+            exit 1
+          fi
+          echo "name=v${version}-nightly" >> "$GITHUB_OUTPUT"
+          echo "tag=v${version}-nightly.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+
+      - name: Download platform builds
+        uses: actions/download-artifact@v7
+        with:
+          pattern: nox-${{ github.sha }}-*
+          merge-multiple: true
+          path: release
+
+      - name: Create nightly release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: ${{ steps.version.outputs.name }}
+          prerelease: true
+          draft: false
+          fail_on_unmatched_files: true
+          files: |
+            release/nox-*

@@ -23,6 +23,7 @@ The Rider catalog currently contains these built-in Riders:
 
 - C Rider for `.c` sources
 - C++ Rider for `.cpp`, `.cc`, and `.cxx` sources
+- Atom Rider for `.atom` and `.atm` sources
 - Rust Rider for `.rs` sources
 - Haskell Rider for `.hs` and `.lhs` sources
 
