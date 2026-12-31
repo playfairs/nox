@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "languages": [
+    {
+      "id": "c",
+      "name": "C",
+      "extensions": [
+        ".c"
+      ],
+      "target": "executable.c",
+      "toolchains": [
+        "cc",
+        "clang",
+        "gcc"
+      ],
+      "description": "Builds executables and static or shared libraries.",
+      "support": "project"
+    },
+    {
+      "id": "cpp",
+      "name": "C++",
+      "extensions": [
+        ".cpp",
+        ".cc",
+        ".cxx"
+      ],
+      "target": "executable.cpp",
+      "toolchains": [
+        "c++",
+        "clang++",
+        "g++"
+      ],
+      "description": "Builds executables and static or shared libraries.",
+      "support": "project"
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "extensions": [
+        ".rs"
+      ],
+      "target": "executable.rust",
+      "toolchains": [
+        "rustc"
+      ],
+      "description": "Builds basic executables and libraries with rustc. Rust targets use the first source file.",
+      "support": "project"
+    },
+    {
+      "id": "haskell",
+      "name": "Haskell",
+      "extensions": [
+        ".hs",
+        ".lhs"
+      ],
+      "target": "executable.haskell",
+      "toolchains": [
+        "ghc"
+      ],
+      "description": "Builds Haskell executables with GHC.",
+      "support": "project"
+    },
+    {
+      "id": "d",
+      "name": "D",
+      "extensions": [
+        ".d"
+      ],
+      "target": "executable.d",
+      "toolchains": [
+        "ldc2",
+        "dmd",
+        "gdc"
+      ],
+      "description": "Builds native executables with a detected D compiler.",
+      "support": "project"
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "extensions": [
+        ".go"
+      ],
+      "target": null,
+      "toolchains": [
+        "go"
+      ],
+      "description": "Builds Go executables using the Go toolchain.",
+      "support": "project"
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "extensions": [
+        ".java"
+      ],
+      "target": null,
+      "toolchains": [
+        "javac",
+        "jar"
+      ],
+      "description": "Compiles Java sources and packages classes in a JAR.",
+      "support": "project"
+    },
+    {
+      "id": "csharp",
+      "name": "C#",
+      "extensions": [
+        ".cs"
+      ],
+      "target": null,
+      "toolchains": [
+        "dotnet",
+        "csc",
+        "mcs"
+      ],
+      "description": "Builds C# executables with a detected toolchain.",
+      "support": "project"
+    },
+    {
+      "id": "qsharp",
+      "name": "Q#",
+      "extensions": [
+        ".qs"
+      ],
+      "target": "executable.qsharp",
+      "toolchains": [
+        "dotnet"
+      ],
+      "description": "Builds Q# projects using Microsoft.Quantum.Sdk.",
+      "support": "project"
+    },
+    {
+      "id": "swift",
+      "name": "Swift",
+      "extensions": [
+        ".swift"
+      ],
+      "target": "executable.swift",
+      "toolchains": [
+        "swiftc"
+      ],
+      "description": "Builds native Swift executables.",
+      "support": "project"
+    },
+    {
+      "id": "zig",
+      "name": "Zig",
+      "extensions": [
+        ".zig"
+      ],
+      "target": null,
+      "toolchains": [
+        "zig"
+      ],
+      "description": "Builds a native executable from the first source file.",
+      "support": "project"
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "extensions": [
+        ".py"
+      ],
+      "target": "executable.python",
+      "toolchains": [
+        "python3",
+        "python"
+      ],
+      "description": "Checks and packages a Python script.",
+      "support": "project"
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "extensions": [
+        ".js",
+        ".jsx"
+      ],
+      "target": "executable.javascript",
+      "toolchains": [
+        "node"
+      ],
+      "description": "Checks and packages JavaScript with Node.js.",
+      "support": "project",
+      "scriptExtensions": [
+        ".mjs"
+      ]
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "extensions": [
+        ".ts",
+        ".tsx"
+      ],
+      "target": "executable.typescript",
+      "toolchains": [
+        "tsc"
+      ],
+      "description": "Transpiles TypeScript to JavaScript.",
+      "support": "project"
+    },
+    {
+      "id": "kotlin",
+      "name": "Kotlin",
+      "extensions": [
+        ".kt",
+        ".kts"
+      ],
+      "target": "executable.kotlin",
+      "toolchains": [
+        "kotlinc"
+      ],
+      "description": "Compiles Kotlin into a runnable JAR.",
+      "support": "project"
+    },
+    {
+      "id": "fsharp",
+      "name": "F#",
+      "extensions": [],
+      "scriptExtensions": [
+        ".fsx"
+      ],
+      "target": null,
+      "toolchains": [
+        "dotnet fsi"
+      ],
+      "description": "Runs standalone F# Interactive scripts.",
+      "support": "script"
+    },
+    {
+      "id": "ruby",
+      "name": "Ruby",
+      "extensions": [],
+      "scriptExtensions": [
+        ".rb"
+      ],
+      "target": null,
+      "toolchains": [
+        "ruby"
+      ],
+      "description": "Runs standalone Ruby scripts.",
+      "support": "script"
+    }
+  ]
+}
