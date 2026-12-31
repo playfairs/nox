@@ -7,7 +7,7 @@ project "nox" {
 
     version = file("./VERSION")
     license = file("./UNLICENSE")
-    version_files = ["Cargo.toml", "VERSION"]
+    version_files = ["nox/Cargo.toml", "VERSION"]
     edition = "1"
     dependencies = []
 

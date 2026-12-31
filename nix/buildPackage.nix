@@ -11,7 +11,7 @@ let
   toolchain =
     with fenix.packages.${stdenv.hostPlatform.system};
     combine [
-      latest.toolchain
+      stable.toolchain
     ];
   craneLib = (crane.mkLib pkgs).overrideToolchain toolchain;
   src = ../.;

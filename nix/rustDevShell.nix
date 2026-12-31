@@ -11,7 +11,7 @@ let
   toolchain =
     with fenix.packages.${stdenv.system};
     combine [
-      latest.toolchain
+      stable.toolchain
     ];
 in
 mkFragment {
