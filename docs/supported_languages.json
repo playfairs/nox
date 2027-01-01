@@ -2,6 +2,20 @@
   "schemaVersion": 1,
   "languages": [
     {
+      "id": "atom",
+      "name": "Atom",
+      "extensions": [
+        ".atom",
+        ".atm"
+      ],
+      "target": "executable.atom",
+      "toolchains": [
+        "adam"
+      ],
+      "description": "Builds Atom executables and runs standalone files with Adam. Install Adam separately or set ADAM to its executable path.",
+      "support": "project"
+    },
+    {
       "id": "c",
       "name": "C",
       "extensions": [
@@ -175,17 +189,15 @@
       "name": "JavaScript",
       "extensions": [
         ".js",
-        ".jsx"
+        ".jsx",
+        ".mjs"
       ],
       "target": "executable.javascript",
       "toolchains": [
         "node"
       ],
       "description": "Checks and packages JavaScript with Node.js.",
-      "support": "project",
-      "scriptExtensions": [
-        ".mjs"
-      ]
+      "support": "project"
     },
     {
       "id": "typescript",
@@ -241,6 +253,34 @@
         "ruby"
       ],
       "description": "Runs standalone Ruby scripts.",
+      "support": "script"
+    },
+    {
+      "id": "lua",
+      "name": "Lua",
+      "extensions": [],
+      "scriptExtensions": [
+        ".lua"
+      ],
+      "target": null,
+      "toolchains": [
+        "lua"
+      ],
+      "description": "Runs standalone Lua scripts. Project build targets are not supported.",
+      "support": "script"
+    },
+    {
+      "id": "php",
+      "name": "PHP",
+      "extensions": [],
+      "scriptExtensions": [
+        ".php"
+      ],
+      "target": null,
+      "toolchains": [
+        "php"
+      ],
+      "description": "Runs standalone PHP scripts. Project build targets are not supported.",
       "support": "script"
     }
   ]
